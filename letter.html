@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surat - Happy Birthday</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Surat ulang tahun (halaman tiga) - dibuka langsung sudah ada isinya -->
+  <div class="page" data-page="letter">
+    <div class="bg" aria-hidden="true">
+      <div class="bear bear--left bear--floating">
+        <div class="bear__ear ear--l"></div>
+        <div class="bear__ear ear--r"></div>
+        <div class="bear__face">
+          <div class="bear__eye eye--l"></div>
+          <div class="bear__eye eye--r"></div>
+          <div class="bear__nose"></div>
+          <div class="bear__smile"></div>
+        </div>
+        <div class="bear__body"></div>
+      </div>
+
+      <div class="confetti">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <header class="header">
+      <div class="topbar">
+        <a class="btn btn--ghost" href="game.html">&larr; Ke Mini Game</a>
+        <div class="brand">
+          <span class="brand__badge">Surat Ulang Tahun</span>
+        </div>
+      </div>
+      <h1 class="title">Selamat Ulang Tahun! 🎉</h1>
+      <p class="subtitle">Klik amplopnya untuk membuka surat dari si beruang lucu.</p>
+    </header>
+
+    <main class="content letter-content">
+      <section class="card card--letter">
+        <div class="letter-stage">
+          <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Buka surat">
+            <div class="envelope__back"></div>
+            <div class="envelope__front"></div>
+            <div class="envelope__flap"></div>
+            <div class="envelope__paper" id="paper">
+              <div class="paper__inner">
+                <div class="paper__header">🎂</div>
+                <div class="paper__text">
+                  <p class="wish" id="wishText">Loading...</p>
+                  <p class="small" id="metaText"></p>
+                </div>
+                <div class="paper__footer">— dari sayangmu 🐻💗</div>
+              </div>
+            </div>
+            <div class="seal" aria-hidden="true"></div>
+          </div>
+
+          <div class="letter-actions">
+            <button class="btn btn--primary" id="openBtn">Buka Amplop</button>
+            <button class="btn btn--ghost" id="restartBtn" type="button">Ganti Nama</button>
+          </div>
+        </div>
+
+        <div class="small notice" id="notice"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const name = localStorage.getItem('hb_name') || '';
+      const age = localStorage.getItem('hb_age') || '';
+      const dob = localStorage.getItem('hb_dob') || '';
+      const gameDone = localStorage.getItem('hb_game_done') === '1';
+
+      const wishText = document.getElementById('wishText');
+      const metaText = document.getElementById('metaText');
+      const notice = document.getElementById('notice');
+
+      // Konten surat selalu pakai data dari halaman pertama.
+      // Kalau belum ada, tampilkan placeholder yang aman.
+      const safeName = name || 'sayang';
+      const safeAge = age || '...';
+
+      // Tampilkan teks surat langsung (tanpa menunggu tombol amplop)
+      // (kertas akan terlihat saat amplop di klik lewat CSS) 
+      function renderWish() {
+        wishText.textContent = `Selamat ulang tahun, Sayang! 🎉🎂
+
+sayang usia kamu sekarang ${safeAge} tahun. Di hari spesial ini, aku mau ngasih selamat karena kamu udah berhasil bertahan menghadapi dunia yang keras ini, dan yang paling hebat: berhasil bertahan ngadepin semua sifat random aku. Kamu keren banget, asli!
+
+Di umur yang baru ini, aku mau kamu tetep jadi orang yang tangguh. Aku tahu kadang hari-hari kamu kerasa berat, tugas atau kerjaan numpuk, belum lagi mood yang suka naik turun kayak wahana Dufan. Tapi inget ya, kamu itu kuat banget. Kamu punya sejuta alasan buat sukses dan bahagia. Jadi, tetep semangat! Kejar semua mimpi-mimpi kamu, jangan males-malesan lagi, dan buktiin kalau kamu bisa naklukkin semua rintangan di depan sana. Aku selalu dukung kamu dari sini, jadi barisan nomor satu yang bakal tepuk tangan paling kenceng pas kamu berhasil nanti.
+
+Ingat ya, walaupun jarak lagi ga berpihak sama kita, dan aku ga bisa ada di samping kamu buat nemenin hari-hari melelahkanmu secara langsung, kamu harus tetep semangat. Jangan ngerasa sendirian. Anggap aja semangat dari aku itu kayak Wi-Fi: ga kelihatan, tapi sinyalnya selalu nyambung dan nguatin kamu dari jauh. Kamu harus tetep bersinar dan tersenyum, ya?
+
+Tapi jujur, makin aku nulis ini, makin aku sadar... sekuat-kuatnya aku nyuruh kamu semangat tanpa kehadiran aku di sisimu, hati aku tetep ga bisa bohong. Rasanya nyesek banget pas sadar kalau di hari seistimewa ini, bukan aku yang ada di sebelah kamu buat tiup lilin bareng, bukan tangan aku yang bisa meluk kamu pas kamu ngerasa capek, dan bukan aku orang pertama yang bisa kamu lihat pas kamu buka mata di hari ulang tahunmu ini. Aku benci jarak ini, karena di saat kamu paling butuh sandaran, aku cuma bisa jadi sebaris teks di layar HP kamu.  💗`;
+
+        metaText.textContent = dob ? `Tanggal lahir: ${dob}` : '';
+      }
+
+      // Tampilkan teks surat hanya setelah amplop dibuka
+      // (biar terasa ada "jatuhnya" kertas saat buka)
+
+
+
+
+
+      const envelope = document.getElementById('envelope');
+      const paper = document.getElementById('paper');
+      const openBtn = document.getElementById('openBtn');
+      const restartBtn = document.getElementById('restartBtn');
+
+      function setOpened(opened) {
+        envelope.classList.toggle('envelope--opened', opened);
+        paper.classList.toggle('envelope__paper--show', opened);
+        openBtn.textContent = opened ? 'Surat sudah terbuka ✅' : 'Buka Amplop';
+      }
+
+      if (!gameDone) {
+        notice.textContent = 'Seharusnya kamu selesai mini game dulu agar surat bisa dibuka. (Kalau sudah, refresh saja.)';
+      } else {
+        notice.textContent = '';
+      }
+
+      let opened = false;
+
+      function tryOpen() {
+        if (opened) return;
+        if (!gameDone) {
+          // tetap bisa dibuka, tapi beri efek halus
+          envelope.classList.add('envelope--shake');
+          setTimeout(() => envelope.classList.remove('envelope--shake'), 450);
+          return;
+        }
+        opened = true;
+        setOpened(true);
+        // Baru tampilkan isi surat setelah amplop dibuka
+        renderWish();
+      }
+
+
+      envelope.addEventListener('click', tryOpen);
+      envelope.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          tryOpen();
+        }
+      });
+
+      openBtn.addEventListener('click', tryOpen);
+      restartBtn.addEventListener('click', () => {
+        localStorage.setItem('hb_game_done', '0');
+        window.location.href = 'index.html';
+      });
+
+      // autoplay opened if game done and user previously opened
+      // (optional) keep simple.
+    })();
+  </script>
+</body>
+</html>
+

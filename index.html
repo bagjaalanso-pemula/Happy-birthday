@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday - Input Data</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page" data-page="form">
+    <div class="bg" aria-hidden="true">
+      <div class="hearts">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="confetti">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <header class="header header--form">
+      <div class="topbar">
+        <div class="brand">
+          <span class="brand__badge">Happy Birthday</span>
+        </div>
+      </div>
+      <h1 class="title">Masukin data kamu disini sayang 💗</h1>
+      <p class="subtitle">Biar suratnya bisa otomatis pakai nama & umur yang kamu isi.</p>
+    </header>
+
+    <main class="content">
+      <section class="card card--form" aria-label="Form input">
+        <form id="dataForm" class="form">
+          <label class="label">
+            Nama Pacar
+            <input id="name" name="name" type="text" placeholder="Masukkan nama" required maxlength="40" />
+          </label>
+
+          <label class="label">
+            Umur
+            <input id="age" name="age" type="number" placeholder="contoh: 20" min="1" max="120" required />
+          </label>
+
+          <label class="label">
+            Tanggal Lahir
+            <input id="dob" name="dob" type="date" required />
+          </label>
+
+          <div class="form-actions">
+            <button class="btn btn--primary" id="nextBtn" type="submit">
+              Lanjut ke Mini Game 🚀
+            </button>
+          </div>
+
+          <p class="hint" id="formHint" aria-live="polite"></p>
+        </form>
+
+
+      </section>
+
+      <section class="footer-note">
+        <p class="small">Tips: umur dan nama nanti tampil di halaman surat.</p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('dataForm');
+      const nameEl = document.getElementById('name');
+      const ageEl = document.getElementById('age');
+      const dobEl = document.getElementById('dob');
+      const formHint = document.getElementById('formHint');
+      const saved = {
+        name: localStorage.getItem('hb_name') || '',
+        age: localStorage.getItem('hb_age') || '',
+        dob: localStorage.getItem('hb_dob') || ''
+      };
+
+      if (saved.name) nameEl.value = saved.name;
+      if (saved.age) ageEl.value = saved.age;
+      if (saved.dob) dobEl.value = saved.dob;
+
+     
+
+      // Geser lebih jauh ke bawah supaya terlihat jelas di UI
+      formHint.style.marginTop = '100px';
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const name = nameEl.value.trim();
+        const age = ageEl.value;
+        const dob = dobEl.value;
+
+        localStorage.setItem('hb_name', name);
+        localStorage.setItem('hb_age', age);
+        localStorage.setItem('hb_dob', dob);
+        // reset input agar surat tidak pakai data lama
+        localStorage.removeItem('hb_name');
+        localStorage.removeItem('hb_age');
+        localStorage.removeItem('hb_dob');
+        localStorage.removeItem('hb_game_done');
+
+        localStorage.setItem('hb_name', name);
+        localStorage.setItem('hb_age', age);
+        localStorage.setItem('hb_dob', dob);
+        localStorage.setItem('hb_game_done', '0');
+
+        window.location.href = 'game.html';
+
+      });
+    })();
+  </script>
+</body>
+</html>
+

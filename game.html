@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Game - Happy Birthday</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page" data-page="game">
+    <div class="bg" aria-hidden="true">
+      <div class="bear bear--left">
+        <div class="bear__ear ear--l"></div>
+        <div class="bear__ear ear--r"></div>
+        <div class="bear__face">
+          <div class="bear__eye eye--l"></div>
+          <div class="bear__eye eye--r"></div>
+          <div class="bear__nose"></div>
+          <div class="bear__smile"></div>
+        </div>
+        <div class="bear__body"></div>
+      </div>
+
+      <div class="bear bear--right">
+        <div class="bear__ear ear--l"></div>
+        <div class="bear__ear ear--r"></div>
+        <div class="bear__face">
+          <div class="bear__eye eye--l"></div>
+          <div class="bear__eye eye--r"></div>
+          <div class="bear__nose"></div>
+          <div class="bear__smile"></div>
+        </div>
+        <div class="bear__body"></div>
+      </div>
+
+      <div class="confetti" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <header class="header">
+      <div class="topbar">
+        <a class="btn btn--ghost" href="index.html">&larr; Kembali</a>
+        <div class="brand">
+          <span class="brand__badge">Mini Game</span>
+        </div>
+      </div>
+      <h1 class="title">Bantu si beruang buka surat!</h1>
+      <p class="subtitle">Targetnya: klik/ketuk area beruang berkedip sampai selesai.</p>
+    </header>
+
+    <main class="content">
+      <section class="card">
+        <div class="game-grid">
+          <div class="game-instructions">
+            <div class="pill">Skor: <strong id="score">0</strong>/3</div>
+            <p class="small">Klik area game yang berkedip. Setelah 3 klik, tombol “Buka Surat” aktif.</p>
+          </div>
+
+          <div class="game-area" id="gameArea" role="button" tabindex="0" aria-label="Area game">
+            <div class="game-bear" id="gameBear">
+              <div class="game-bear__body"></div>
+              <div class="game-bear__face">
+                <div class="game-bear__eye"></div>
+                <div class="game-bear__eye"></div>
+                <div class="game-bear__mouth"></div>
+              </div>
+              <div class="spark" aria-hidden="true"></div>
+            </div>
+
+            <div class="hint" id="hint">Klik aku! 🐻✨</div>
+
+            <div class="targets" aria-hidden="true">
+              <div class="target target--1"></div>
+              <div class="target target--2"></div>
+              <div class="target target--3"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn--primary" id="openLetterBtn" disabled>
+            Buka Surat 🎁
+          </button>
+          <button class="btn btn--ghost" id="resetBtn" type="button">Ulangi</button>
+        </div>
+      </section>
+
+      <section class="footer-note">
+        <p class="small">Beruang makin semangat tiap klik berhasil 🥳</p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const scoreEl = document.getElementById('score');
+      const gameArea = document.getElementById('gameArea');
+      const gameBear = document.getElementById('gameBear');
+      const hint = document.getElementById('hint');
+      const openLetterBtn = document.getElementById('openLetterBtn');
+      const resetBtn = document.getElementById('resetBtn');
+
+      let score = 0;
+
+      function update() {
+        scoreEl.textContent = score;
+        const done = score >= 3;
+        openLetterBtn.disabled = !done;
+        hint.textContent = done ? 'Berhasil! Surat siap dibuka 🥳' : 'Klik aku! 🐻✨';
+      }
+
+      function popBear() {
+        gameBear.classList.remove('game-bear--pop');
+        void gameBear.offsetWidth;
+        gameBear.classList.add('game-bear--pop');
+      }
+
+      function nextTarget() {
+        const targets = document.querySelectorAll('.target');
+        targets.forEach((t, i) => {
+          if (i <= score - 1) t.classList.add('target--active');
+        });
+      }
+
+      gameArea.addEventListener('click', () => {
+        if (score >= 3) return;
+        score++;
+        popBear();
+        nextTarget();
+        update();
+      });
+
+      gameArea.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          gameArea.click();
+        }
+      });
+
+      openLetterBtn.addEventListener('click', () => {
+        localStorage.setItem('hb_game_done', '1');
+        window.location.href = 'letter.html';
+      });
+
+      resetBtn.addEventListener('click', () => {
+        score = 0;
+        scoreEl.textContent = '0';
+        openLetterBtn.disabled = true;
+        document.querySelectorAll('.target').forEach(t => t.classList.remove('target--active'));
+        hint.textContent = 'Klik aku! 🐻✨';
+        localStorage.setItem('hb_game_done', '0');
+        gameBear.classList.remove('game-bear--pop');
+      });
+
+      const done = localStorage.getItem('hb_game_done') === '1';
+      if (done) {
+        score = 3;
+        document.querySelectorAll('.target').forEach((t, i) => {
+          if (i < 3) t.classList.add('target--active');
+        });
+      }
+      update();
+    })();
+  </script>
+</body>
+</html>
+
